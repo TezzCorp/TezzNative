@@ -131,7 +131,7 @@ jobs:
 
           $repoCompiler = Join-Path $PWD "ci\bootstrap\tezzc-windows-x64.exe"
           if (Test-MzBinary -Path $repoCompiler) {
-            & $repoCompiler check tests\conformance\valid\basic_arithmetic.tn
+            & $repoCompiler check TEZZ\tests\conformance\valid\basic_arithmetic.tn
             if ($LASTEXITCODE -eq 0) {
               Write-Host "Using repository bootstrap Windows compiler"
               "TEZZC=$repoCompiler" | Out-File -FilePath $env:GITHUB_ENV -Append
@@ -219,35 +219,35 @@ jobs:
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run.ps1 -Tezzc "$env:TEZZC"
 
       - name: Run developer experience gate
         shell: powershell
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run-dx.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run-dx.ps1 -Tezzc "$env:TEZZC"
 
       - name: Run package trust gate
         shell: powershell
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run-package-trust.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run-package-trust.ps1 -Tezzc "$env:TEZZC"
 
       - name: Run Python bridge gate
         shell: powershell
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run-python-bridge.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run-python-bridge.ps1 -Tezzc "$env:TEZZC"
 
       - name: Run ABI conformance
         shell: powershell
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run-abi.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run-abi.ps1 -Tezzc "$env:TEZZC"
 
       - name: Check benchmark fixtures
         shell: powershell
@@ -261,14 +261,14 @@ jobs:
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run-native-smoke.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run-native-smoke.ps1 -Tezzc "$env:TEZZC"
 
       - name: Run native reliability
         shell: powershell
         timeout-minutes: 5
         run: |
           Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-          & .\tests\conformance\run-native-reliability.ps1 -Tezzc "$env:TEZZC"
+          & .\TEZZ\tests\conformance\run-native-reliability.ps1 -Tezzc "$env:TEZZC"
 
   linux-stable-core:
     runs-on: ubuntu-22.04
@@ -341,7 +341,7 @@ jobs:
           compiler_self_check() {
             local file="$1"
             chmod +x "$file"
-            "$file" check tests/conformance/valid/basic_arithmetic.tn >/tmp/tezznative-compiler-self-check.log 2>&1
+            "$file" check TEZZ/tests/conformance/valid/basic_arithmetic.tn >/tmp/tezznative-compiler-self-check.log 2>&1
           }
 
           repo_compiler="ci/bootstrap/tezzc-linux-x64"
@@ -452,27 +452,27 @@ jobs:
       - name: Run stable-core conformance
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run.sh "$TEZZC"
 
       - name: Run developer experience gate
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run-dx.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run-dx.sh "$TEZZC"
 
       - name: Run package trust gate
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run-package-trust.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run-package-trust.sh "$TEZZC"
 
       - name: Run Python bridge gate
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run-python-bridge.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run-python-bridge.sh "$TEZZC"
 
       - name: Run ABI conformance
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run-abi.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run-abi.sh "$TEZZC"
 
       - name: Check benchmark fixtures
         shell: bash
@@ -482,9 +482,9 @@ jobs:
       - name: Run native smoke
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run-native-smoke.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run-native-smoke.sh "$TEZZC"
 
       - name: Run native reliability
         shell: bash
         timeout-minutes: 5
-        run: bash tests/conformance/run-native-reliability.sh "$TEZZC"
+        run: bash TEZZ/tests/conformance/run-native-reliability.sh "$TEZZC"

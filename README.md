@@ -6,7 +6,8 @@ manual low-level control when needed, and a bundled standard library.
 
 This repository is the public TezzNative distribution surface. It contains:
 
-- The TezzNative standard library in `lib/`
+- The compiler, runtime, and C build tooling in `TEZZC/`
+- The TezzNative standard library, conformance tests, examples, projects, and `.tn` tooling in `TEZZ/`
 - The package metadata in `tezz.mod`, `tezz.lock`, and `version.json`
 - The official VS Code language extension in `tezznative-vscode/`
 - Public project documentation
@@ -131,21 +132,21 @@ The VS Code extension provides syntax highlighting, snippets, and editor
 integration for TezzNative files.
 
 The first public stable-core conformance corpus is available in
-`tests/conformance/`. Run it with:
+`TEZZ/tests/conformance/`. Run it with:
 
 ```powershell
-.\tests\conformance\run.ps1
+.\TEZZ\tests\conformance\run.ps1
 ```
 
 On Linux or WSL:
 
 ```bash
-bash tests/conformance/run.sh ./TezzNative-language/bin/tezzc-linux-x64
+bash TEZZ/tests/conformance/run.sh ./ci/bootstrap/tezzc-linux-x64
 ```
 
 The current gate covers flat stable-core, parser, typecheck, diagnostics, and
 stdlib-import suites. Invalid conformance tests may also have diagnostic
-snippets under `tests/conformance/diagnostics/`, including parser and typecheck
+snippets under `TEZZ/tests/conformance/diagnostics/`, including parser and typecheck
 subdirectories. GitHub Actions runs the same stable-core corpus against the
 published Windows and Linux SDK packages. See `docs/CONFORMANCE.md` for the
 suite contract.
@@ -155,13 +156,13 @@ idempotence, lint rule IDs, curated examples, VS Code snippets, LSP source
 health, and the first run/build path:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tests\conformance\run-dx.ps1
+powershell -ExecutionPolicy Bypass -File .\TEZZ\tests\conformance\run-dx.ps1
 ```
 
 On Linux or WSL:
 
 ```bash
-bash tests/conformance/run-dx.sh ./TezzNative-language/bin/tezzc-linux-x64
+bash TEZZ/tests/conformance/run-dx.sh ./ci/bootstrap/tezzc-linux-x64
 ```
 
 The package trust lane checks the public `tezz` tool, launchers, SemVer package
@@ -169,13 +170,13 @@ metadata, lock/registry parity, package checksums, and generated package
 inventory docs:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tests\conformance\run-package-trust.ps1 -Tezzc .\TezzNative-language\build\tezzc.exe
+powershell -ExecutionPolicy Bypass -File .\TEZZ\tests\conformance\run-package-trust.ps1 -Tezzc .\ci\bootstrap\tezzc-windows-x64.exe
 ```
 
 On Linux or WSL:
 
 ```bash
-bash tests/conformance/run-package-trust.sh ./TezzNative-language/bin/tezzc-linux-x64
+bash TEZZ/tests/conformance/run-package-trust.sh ./ci/bootstrap/tezzc-linux-x64
 ```
 
 The native backend smoke lane builds and runs small executable programs for
@@ -190,7 +191,7 @@ wrappers, keep-alive HTTP response reads, and local HTTP client/server route
 helpers, local actor/mailbox/supervision helpers, plus IPv4 literal socket bind host handling:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tests\conformance\run-native-smoke.ps1
+powershell -ExecutionPolicy Bypass -File .\TEZZ\tests\conformance\run-native-smoke.ps1
 ```
 
 CI runs the same lane as a hosted Windows and Linux execution gate. Local runs
@@ -200,14 +201,14 @@ backend verification.
 On Linux or WSL:
 
 ```bash
-bash tests/conformance/run-native-smoke.sh ./TezzNative-language/bin/tezzc-linux-x64
+bash TEZZ/tests/conformance/run-native-smoke.sh ./ci/bootstrap/tezzc-linux-x64
 ```
 
 The first ABI starter lane checks C header layout assertions plus structured
 ABI dump and verify behavior:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tests\conformance\run-abi.ps1
+powershell -ExecutionPolicy Bypass -File .\TEZZ\tests\conformance\run-abi.ps1
 ```
 
 Windows and Linux CI both run this lane with full `abiverify` against the

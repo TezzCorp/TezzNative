@@ -14,9 +14,14 @@ $ErrorActionPreference = 'Stop'
 
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 if ([string]::IsNullOrWhiteSpace($Tezzc)) {
-  $localCompiler = Join-Path $root 'TezzNative-language\bin\tezzc.exe'
-  if (Test-Path -LiteralPath $localCompiler) {
-    $Tezzc = $localCompiler
+  $candidates = @(
+    (Join-Path $root 'TEZZC\bin\tezzc.exe'),
+    (Join-Path $root 'ci\bootstrap\tezzc-windows-x64.exe'),
+    (Join-Path $root 'TezzNative-language\bin\tezzc.exe')
+  )
+  $found = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+  if ($found) {
+    $Tezzc = $found
   } else {
     $Tezzc = 'tezzc'
   }

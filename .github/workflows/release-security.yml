@@ -25,9 +25,9 @@ jobs:
           Copy-Item version.json (Join-Path $site "download/sdk/version.json")
           Copy-Item tezz.mod (Join-Path $site "download/sdk/tezz.mod")
           Copy-Item tezz.lock (Join-Path $site "download/sdk/tezz.lock")
-          Copy-Item lib/std.tn (Join-Path $site "download/sdk/lib/std.tn")
-          Copy-Item lib/io.tn (Join-Path $site "download/sdk/lib/io.tn")
-          Copy-Item lib/net.tn (Join-Path $site "download/sdk/lib/net.tn")
+          Copy-Item TEZZ/lib/std.tn (Join-Path $site "download/sdk/lib/std.tn")
+          Copy-Item TEZZ/lib/io.tn (Join-Path $site "download/sdk/lib/io.tn")
+          Copy-Item TEZZ/lib/net.tn (Join-Path $site "download/sdk/lib/net.tn")
           Set-Content -Path (Join-Path $site "download/install.ps1") -Value "# install fixture" -Encoding ASCII
           Set-Content -Path (Join-Path $site "download/install.sh") -Value "# install fixture" -Encoding ASCII
           Set-Content -Path (Join-Path $site "download/install.cmd") -Value "@echo off" -Encoding ASCII

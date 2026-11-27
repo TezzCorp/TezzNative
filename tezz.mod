@@ -1,6 +1,6 @@
 name = tezznative
 version = 1.1.0
-module_root = lib
+module_root = TEZZ/lib
 registry = https://tn.tezzcorp.com/registry.tnx
 registry_lib = https://tn.tezzcorp.com/download/sdk/lib/
 dep.io = 0.1.0
@@ -46,12 +46,12 @@ dep.color = 0.1.0
 dep.tokenizer = 0.1.0
 dep.llm = 0.1.0
 dep.llm_core = 0.1.0
-dep.mind = 0.1.0
-dep.trainer = 0.1.0
 dep.tts = 0.1.0
 dep.stt = 0.1.0
 dep.tzgui_native = 0.1.0
 dep.tezzdbql = 0.1.0
+dep.mind = 0.1.0
+dep.trainer = 0.1.0
 # Optional extension groups (resolved by extension packs, not core by default)
 optdep.tensor = 0.1.0
 optdep.autodiff = 0.1.0

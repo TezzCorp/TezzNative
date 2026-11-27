@@ -7,8 +7,10 @@
 *
 
 # Allow directories
-!lib/
-!lib/**
+!TEZZ/
+!TEZZ/**
+!TEZZC/
+!TEZZC/**
 !docs/
 !docs/*.md
 !benchmarks/
@@ -18,30 +20,13 @@ benchmarks/results/**
 !ci/
 !ci/bootstrap/
 !ci/bootstrap/**
-!examples/
-!examples/dx/
-!examples/dx/**
-!projects/
-!projects/tezzmind/
-!projects/tezzmind/README.md
-!projects/tezzmind/*.tn
-!projects/tezzmind/*.mod
-!projects/tezzmind/lib/
-!projects/tezzmind/lib/*.tn
-!projects/tezzmind/train_data/
-!projects/tezzmind/train_data/*.txt
 !.github/
 !.github/workflows/
 !.github/workflows/conformance.yml
 !.github/workflows/release-security.yml
-!tests/
-!tests/conformance/
-!tests/conformance/**
 !tezznative-vscode/
 !tezznative-vscode/**
 !tools/
-!tools/tezz.tn
-!tools/tezz_lsp.tn
 !tools/release/
 !tools/release/**
 
@@ -50,7 +35,7 @@ benchmarks/results/**
 !LICENSE.txt
 !SECURITY.md
 !version.json
-!tezz
+!tezz.sh
 !tezz.cmd
 !tezz.ps1
 !tezz.mod
@@ -59,6 +44,17 @@ benchmarks/results/**
 !.gitignore
 !.gitattributes
 
-# Exclude compiled binaries and node_modules inside extension
+# Exclude compiled binaries, temp artifacts, and node_modules
+TEZZC/bin/
+TEZZC/build/
+TEZZC/build-*/
+TEZZC/*.exe
+TEZZC/*.obj
+TEZZC/*.o
+TEZZ/.tezz/
+TEZZ/**/*.exe
+TEZZ/**/*.obj
+TEZZ/**/*.o
+TEZZ/**/*.log
 tezznative-vscode/node_modules/
 tezznative-vscode/*.vsix

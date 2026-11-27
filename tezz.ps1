@@ -1,9 +1,13 @@
 $root = (Split-Path -Parent $MyInvocation.MyCommand.Path).TrimEnd('\','/')
-$probe = Join-Path $root "tools\probes\tls_connect_ex_probe.tn"
+$probe = Join-Path $root "TEZZ\tools\probes\tls_connect_ex_probe.tn"
 $tezzcEnv = $env:TEZZC
 $candidates = @()
 if ($tezzcEnv) { $candidates += $tezzcEnv }
 $candidates += @(
+  (Join-Path $root "TEZZC\bin\tezzc.exe"),
+  (Join-Path $root "TEZZC\bin\tezzc-windows-x64.exe"),
+  (Join-Path $root "TEZZC\build\tezzc.exe"),
+  (Join-Path $root "ci\bootstrap\tezzc-windows-x64.exe"),
   (Join-Path $root "bin\tezzc.exe"),
   (Join-Path $root "bin\tezzc-windows-x64.exe"),
   (Join-Path $root "build\tezzc.exe"),
@@ -17,7 +21,7 @@ function Test-TezzCompiler([string]$candidate, [string]$probePath) {
   return ($LASTEXITCODE -eq 0)
 }
 function Invoke-TezzBootstrap([string]$rootPath) {
-  $script = Join-Path $rootPath "tools\build_core_strict.ps1"
+  $script = Join-Path $rootPath "TEZZC\tools\build_core_strict.ps1"
   if (-not (Test-Path $script)) { return $false }
   Write-Host "tezz: bootstrapping compiler from source..."
   & powershell -ExecutionPolicy Bypass -File $script *> $null
@@ -63,15 +67,15 @@ if (-not $tezzc) {
   if ($cmd) { $tezzc = $cmd.Source }
 }
 if (-not $tezzc) {
-  Write-Error "tezz: compiler not found (expected bin\tezzc.exe, a source build via tools\build_core_strict.ps1, or PATH tezzc.exe)."
+  Write-Error "tezz: compiler not found (expected TEZZC\bin\tezzc.exe, a source build via TEZZC\tools\build_core_strict.ps1, or PATH tezzc.exe)."
   exit 1
 }
-$tool = Join-Path $root "tools\tezz.tn"
+$tool = Join-Path $root "TEZZ\tools\tezz.tn"
 if (-not (Test-Path $tool)) {
-  Write-Error "tezz: tools\tezz.tn not found next to launcher."
+  Write-Error "tezz: TEZZ\tools\tezz.tn not found next to launcher."
   exit 1
 }
-$env:Path = (Join-Path $root "bin") + ";" + (Join-Path $root "build") + ";" + $root + ";" + $env:Path
+$env:Path = (Join-Path $root "TEZZC\bin") + ";" + (Join-Path $root "TEZZC\build") + ";" + (Join-Path $root "bin") + ";" + (Join-Path $root "build") + ";" + $root + ";" + $env:Path
 $env:TEZZ_SDK_ROOT = $root
 & $tezzc run --bc $tool -- @args --tezzc $tezzc --sdk-root $root
 exit $LASTEXITCODE
